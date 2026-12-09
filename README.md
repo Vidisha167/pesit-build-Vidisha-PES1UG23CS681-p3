@@ -38,8 +38,8 @@ Late-Delivery-Report/
 **1. Clone the repository**
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/Vidisha167/pesit-build-Vidisha-PES1UG23CS681-p3
+cd https://github.com/Vidisha167/pesit-build-Vidisha-PES1UG23CS681-p3
 ```
 
 **2. Install dependencies**

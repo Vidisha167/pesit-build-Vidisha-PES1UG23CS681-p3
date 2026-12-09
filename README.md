@@ -4,7 +4,7 @@ A Flask-based application that analyzes shipment delivery performance across hub
 
 ## Website Preview
 
-![Late Delivery Report Website](sreenshot/website_pic.png)
+![Late Delivery Report Website](screenshot/website_pic.png)
 
 ## Features
 

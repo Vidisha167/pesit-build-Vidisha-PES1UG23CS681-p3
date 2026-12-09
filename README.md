@@ -1,6 +1,10 @@
 # Late Delivery Report
 
-A Flask-based application that analyzes shipment delivery performance across hubs and identifies late or breached deliveries as of **December 8, 2026**.
+A Flask-based application that analyzes shipment delivery performance across hubs and identifies late or breached deliveries.
+
+## Website Preview
+
+![Late Delivery Report Website](sreenshot/website_pic.png)
 
 ## Features
 
@@ -30,7 +34,9 @@ Late-Delivery-Report/
 ├── p3_holidays.txt
 ├── requirements.txt
 ├── README.md
-└── SUBMIT.md
+├── SUBMIT.md
+└── sreenshot/
+    └── website_pic.png
 ```
 
 ## Installation & Setup
@@ -38,8 +44,8 @@ Late-Delivery-Report/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/Vidisha167/pesit-build-Vidisha-PES1UG23CS681-p3
-cd https://github.com/Vidisha167/pesit-build-Vidisha-PES1UG23CS681-p3
+git clone https://github.com/Vidisha167/pesit-build-Vidisha-PES1UG23CS681-p3.git
+cd pesit-build-Vidisha-PES1UG23CS681-p3
 ```
 
 **2. Install dependencies**
@@ -58,7 +64,9 @@ python app.py
 
 Navigate to:
 
+```text
 http://127.0.0.1:5000
+```
 
 ## Input Files
 

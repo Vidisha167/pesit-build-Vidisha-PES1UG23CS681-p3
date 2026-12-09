@@ -1,16 +1,83 @@
-SUBMIT
-How to run
-Run python -m pip install -r requirements.txt && python app.py from the repository root, then open http://127.0.0.1:5000.
-Assumptions I made
-- The report includes a shipment only when its promised deadline, after holiday adjustment, is on or before the end of 2026-12-08.
-- If a promised deadline falls on a holiday listed for that hub, I move it forward one day at a time until it reaches a non-holiday, preserving the promised time.
-- I use the supplied delivered_at value as the recorded delivery time. The holiday file adjusts promised deadlines; it does not rewrite or discard delivery timestamps.
-- A shipment due by the report cutoff with no delivery timestamp is breached. A delivery after its adjusted deadline, or after the report cutoff, is also breached.
-- Only dates explicitly listed in p3_holidays.txt are treated as holidays; I do not assume weekends are holidays.
-- Breach percentage is breached / shipments due * 100. A hub with zero shipments due has a 0% breach rate.
-One thing the AI got wrong and how I caught it
-An initial generic approach could treat every missing delivered_at as a breach, even when its promised deadline is still in the future. I checked the report cutoff against the promised deadlines and made the app include only shipments due by the report date before classifying them.
-One bug I hit and how I fixed it
-The CSV contains timestamps in more than one format, including 2026-12-04 18:30 and 04/12/2026 18:30. Parsing with one fixed date format can fail. I used Pandas mixed-format parsing with invalid values surfaced as an error.
-What I would do with more time
-I would add automated tests for holiday deadline shifting, undelivered shipments, mixed timestamp formats, and zero-due hubs; then add filters and a downloadable CSV report.
+# P3 – Late Delivery Report
+
+## 1. How to Run
+
+Follow these steps to run the application locally.
+
+**Step 1: Install dependencies**
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**Step 2: Start the application**
+
+```bash
+python app.py
+```
+
+**Step 3: Open in your browser**
+
+Visit: http://127.0.0.1:5000
+
+---
+
+## 2. Assumptions & Business Rules
+
+The following assumptions were made while implementing the late delivery report:
+
+1. **Report Cutoff:** Only shipments whose adjusted promised deadline is on or before **December 8, 2026** are included.
+
+2. **Holiday Adjustment:** If a promised deadline falls on a holiday listed for its hub, the deadline is moved forward one day at a time until a non-holiday is reached. The original promised time is preserved.
+
+3. **Delivery Timestamps:** The supplied `delivered_at` value is treated as the actual recorded delivery time. Holiday adjustments apply only to promised deadlines.
+
+4. **Undelivered Shipments:** A shipment due by the report cutoff with no delivery timestamp is classified as breached.
+
+5. **Late Deliveries:** A shipment is classified as breached if it was delivered after its adjusted promised deadline or after the report cutoff.
+
+6. **Holiday Calendar:** Only holidays explicitly listed in `p3_holidays.txt` are considered. Weekends are not automatically treated as holidays.
+
+7. **Breach Percentage:** The breach rate is calculated as:
+
+   `Breach Percentage = (Breached Shipments / Total Shipments Due) × 100`
+
+   Hubs with zero shipments due are assigned a breach rate of 0%.
+
+---
+
+## 3. One Thing the AI Got Wrong & How I Caught It
+
+An initial generic approach could classify every shipment with a missing `delivered_at` timestamp as breached, including shipments whose promised deadlines were still in the future.
+
+I identified this issue by checking the report cutoff against the promised deadlines.
+
+**Fix:** The application first filters shipments to include only those due on or before the report date. Breach classification is then performed on this filtered set.
+
+---
+
+## 4. One Bug I Encountered & How I Fixed It
+
+**Problem:** The input CSV contained timestamps in multiple formats, for example:
+
+- `2026-12-04 18:30`
+- `04/12/2026 18:30`
+
+Using a single fixed date format caused parsing failures for some records.
+
+**Solution:** I used Pandas mixed-format datetime parsing and configured invalid timestamps to raise errors rather than silently accepting incorrect values.
+
+---
+
+## 5. What I Would Improve With More Time
+
+Given additional development time, I would focus on:
+
+- **Automated Testing:** Add test cases for holiday deadline adjustments, undelivered shipments, mixed timestamp formats, and hubs with zero due shipments.
+- **Interactive Filtering:** Allow users to filter reports by hub, delivery status, and date.
+- **Report Export:** Add an option to download the generated report as a CSV file.
+- **Error Handling:** Improve validation and error messages for malformed input files and timestamps.
+
+---
+
+*End of Submission – P3 Late Delivery Report*
